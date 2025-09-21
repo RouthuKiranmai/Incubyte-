@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Shop Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Authentication Section -->
+    <div id="auth-section" class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="card">
+                    <div class="card__body">
+                        <h2 class="auth-title">Sweet Shop</h2>
+                        
+                        <!-- Login Form -->
+                        <div id="login-form" class="auth-form">
+                            <h3>Login</h3>
+                            <form id="loginForm">
+                                <div class="form-group">
+                                    <label class="form-label" for="loginEmail">Email</label>
+                                    <input type="email" id="loginEmail" name="loginEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="loginPassword">Password</label>
+                                    <input type="password" id="loginPassword" name="loginPassword" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                            </form>
+                            <p class="auth-switch">
+                                Don't have an account? 
+                                <a href="#" id="showRegister">Register here</a>
+                            </p>
+                            <p class="demo-info">
+                                <small>Demo: Register as admin to access all features</small>
+                            </p>
+                        </div>
+
+                        <!-- Registration Form -->
+                        <div id="register-form" class="auth-form hidden">
+                            <h3>Register</h3>
+                            <form id="registerForm">
+                                <div class="form-group">
+                                    <label class="form-label" for="registerName">Name</label>
+                                    <input type="text" id="registerName" name="registerName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="registerEmail">Email</label>
+                                    <input type="email" id="registerEmail" name="registerEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="registerPassword">Password</label>
+                                    <input type="password" id="registerPassword" name="registerPassword" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="registerRole">Role</label>
+                                    <select id="registerRole" name="registerRole" class="form-control">
+                                        <option value="user">User</option>
+                                        <option value="admin">Admin</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                            </form>
+                            <p class="auth-switch">
+                                Already have an account? 
+                                <a href="#" id="showLogin">Login here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-section" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1>Sweet Shop</h1>
+                    <div class="header-actions">
+                        <span id="userWelcome" class="user-welcome"></span>
+                        <button id="logoutBtn" class="btn btn--outline btn--sm">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Search and Filters -->
+                <div class="search-section">
+                    <div class="search-filters">
+                        <div class="search-group">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Search sweets by name...">
+                        </div>
+                        <div class="search-group">
+                            <select id="categoryFilter" class="form-control">
+                                <option value="">All Categories</option>
+                                <option value="chocolate">Chocolate</option>
+                                <option value="gummy">Gummy</option>
+                                <option value="hard-candy">Hard Candy</option>
+                                <option value="lollipop">Lollipop</option>
+                            </select>
+                        </div>
+                        <div class="search-group">
+                            <input type="number" id="minPrice" class="form-control" placeholder="Min Price" step="0.01">
+                        </div>
+                        <div class="search-group">
+                            <input type="number" id="maxPrice" class="form-control" placeholder="Max Price" step="0.01">
+                        </div>
+                        <button id="clearFilters" class="btn btn--outline">Clear</button>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div id="adminActions" class="admin-actions hidden">
+                    <button id="addSweetBtn" class="btn btn--primary">Add New Sweet</button>
+                </div>
+
+                <!-- Sweets Grid -->
+                <div id="sweetsGrid" class="sweets-grid"></div>
+
+                <!-- No Results Message -->
+                <div id="noResults" class="no-results hidden">
+                    <p>No sweets found matching your criteria.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Sweet Modal -->
+    <div id="sweetModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Sweet</h3>
+                <button id="closeModal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="sweetForm">
+                    <div class="form-group">
+                        <label class="form-label" for="sweetName">Name</label>
+                        <input type="text" id="sweetName" name="sweetName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sweetCategory">Category</label>
+                        <select id="sweetCategory" name="sweetCategory" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="chocolate">Chocolate</option>
+                            <option value="gummy">Gummy</option>
+                            <option value="hard-candy">Hard Candy</option>
+                            <option value="lollipop">Lollipop</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sweetPrice">Price ($)</label>
+                        <input type="number" id="sweetPrice" name="sweetPrice" class="form-control" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sweetQuantity">Quantity</label>
+                        <input type="number" id="sweetQuantity" name="sweetQuantity" class="form-control" min="0" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancelBtn" class="btn btn--outline">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save Sweet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages -->
+    <div id="messages" class="messages"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
